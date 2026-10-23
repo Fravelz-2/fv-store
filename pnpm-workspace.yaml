@@ -1,0 +1,20 @@
+allowBuilds:
+  "@firebase/util": true
+  "@parcel/watcher": false
+  esbuild: false
+  protobufjs: true
+  puppeteer: false
+  sharp: false
+  unrs-resolver: false
+  vue-demi: false
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - esbuild
+  - puppeteer
+  - sharp
+  - unrs-resolver
+  - vue-demi
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+overrides:
+  postcss@<8.5.10: ^8.5.10

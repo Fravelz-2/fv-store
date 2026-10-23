@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build
+.next
+out
+build
+
+# Misc
+pnpm-lock.yaml
+.unlighthouse
+.eslintcache

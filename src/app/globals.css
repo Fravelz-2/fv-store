@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-fv-accent: var(--fv-accent);
+  --color-fv-accent-text: var(--fv-accent-text);
+  --color-fv-accent-hover: var(--fv-accent-hover);
+  --color-fv-bg: var(--fv-bg);
+  --color-fv-bg-elevated: var(--fv-bg-elevated);
+  --color-fv-surface: var(--fv-surface);
+  --color-fv-text: var(--fv-text);
+  --color-fv-text-muted: var(--fv-text-muted);
+  --color-fv-border: var(--fv-border);
+  --color-fv-positive: var(--fv-positive);
+  --color-fv-negative: var(--fv-negative);
+  --color-fv-tricolor-yellow: var(--fv-tricolor-yellow);
+  --color-fv-tricolor-blue: var(--fv-tricolor-blue);
+  --color-fv-tricolor-red: var(--fv-tricolor-red);
+  --color-fv-focus-ring: var(--fv-focus-ring);
+  --color-fv-focus-offset: var(--fv-focus-offset);
+  --color-fv-focus-contrast: var(--fv-focus-contrast);
+  --color-fv-demo-bg: var(--fv-demo-bg);
+  --color-fv-demo-border: var(--fv-demo-border);
+  --color-fv-demo-text: var(--fv-demo-text);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --fv-accent: #111111;
+  --fv-accent-text: #111111;
+  --fv-accent-hover: #000000;
+  --fv-tricolor-yellow: #fcd116;
+  --fv-tricolor-blue: #003893;
+  --fv-tricolor-red: #ce1126;
+  --fv-logo-bg: #eeeeee;
+  --fv-logo-ink: #111111;
+  --fv-bg: #ffffff;
+  --fv-bg-elevated: #fafafa;
+  --fv-surface: #f5f5f5;
+  --fv-text: #111111;
+  --fv-text-muted: #737373;
+  --fv-border: #e5e5e5;
+  --fv-positive: #16a34a;
+  --fv-negative: #dc2626;
+  --fv-focus-ring: var(--fv-tricolor-blue);
+  --fv-focus-glow: color-mix(in srgb, var(--fv-tricolor-blue) 30%, transparent);
+  --fv-focus-offset: var(--fv-bg);
+  --fv-focus-contrast: #ffffff;
+  --fv-demo-bg: #fff7ed;
+  --fv-demo-border: #c2410c;
+  --fv-demo-text: #7c2d12;
+
+  --radius: 0.5rem;
+  --background: var(--fv-bg);
+  --foreground: var(--fv-text);
+  --card: var(--fv-surface);
+  --card-foreground: var(--fv-text);
+  --primary: var(--fv-accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--fv-surface);
+  --secondary-foreground: var(--fv-text);
+  --muted: var(--fv-surface);
+  --muted-foreground: var(--fv-text-muted);
+  --accent: var(--fv-surface);
+  --accent-foreground: var(--fv-text);
+  --destructive: var(--fv-negative);
+  --border: var(--fv-border);
+  --input: var(--fv-border);
+  --ring: var(--fv-accent);
+}
+
+.dark {
+  --fv-accent: #fafafa;
+  --fv-accent-text: #fafafa;
+  --fv-accent-hover: #e5e5e5;
+  --fv-bg: #0a0a0a;
+  --fv-bg-elevated: #050505;
+  --fv-surface: #171717;
+  --fv-text: #fafafa;
+  --fv-text-muted: #a3a3a3;
+  --fv-border: #262626;
+  --fv-focus-ring: var(--fv-tricolor-yellow);
+  --fv-focus-glow: color-mix(
+    in srgb,
+    var(--fv-tricolor-yellow) 38%,
+    transparent
+  );
+  --fv-focus-offset: var(--fv-bg);
+  --fv-focus-contrast: #0a0a0a;
+  --fv-demo-bg: #431407;
+  --fv-demo-border: #fb923c;
+  --fv-demo-text: #ffedd5;
+
+  --background: var(--fv-bg);
+  --foreground: var(--fv-text);
+  --card: var(--fv-surface);
+  --card-foreground: var(--fv-text);
+  --primary: var(--fv-accent);
+  --primary-foreground: #0a0a0a;
+  --secondary: var(--fv-surface);
+  --muted: var(--fv-surface);
+  --accent: var(--fv-surface);
+  --border: var(--fv-border);
+  --input: var(--fv-border);
+  --ring: var(--fv-accent);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-fv-bg text-fv-text font-sans antialiased;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Breakpoints: default mobile 320px+ | sm 640 | md 768 | lg 1024 | xl 1280 */
+  .page-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prose-fv {
+    @apply text-fv-text-muted text-sm leading-relaxed sm:text-base;
+  }
+
+  .prose-fv h2 {
+    @apply text-fv-text text-lg font-semibold sm:text-xl;
+  }
+
+  .prose-fv h3 {
+    @apply text-fv-text text-base font-semibold sm:text-lg;
+  }
+
+  .prose-fv p {
+    @apply text-fv-text-muted;
+  }
+
+  .prose-fv a {
+    @apply text-fv-accent-text underline underline-offset-2;
+  }
+
+  .prose-fv ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+
+  .prose-fv ol {
+    @apply list-decimal space-y-2 pl-5;
+  }
+
+  .prose-fv li {
+    @apply text-fv-text-muted;
+  }
+
+  .fv-tricolor-stripe {
+    background: linear-gradient(
+      90deg,
+      var(--fv-tricolor-yellow) 0%,
+      var(--fv-tricolor-yellow) 33.33%,
+      var(--fv-tricolor-blue) 33.33%,
+      var(--fv-tricolor-blue) 66.66%,
+      var(--fv-tricolor-red) 66.66%,
+      var(--fv-tricolor-red) 100%
+    );
+  }
+
+  .fv-hero-gradient {
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--fv-text) 7%, transparent) 0%,
+      color-mix(in srgb, var(--fv-text) 3%, transparent) 45%,
+      transparent 100%
+    );
+  }
+
+  :where(
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      [role="button"],
+      [tabindex]:not([tabindex="-1"])
+    ):focus-visible:not([class*="focus-visible:ring"]):not(
+      [class*="focus:ring"]
+    ) {
+    outline: 2px solid var(--fv-focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--fv-focus-glow);
+  }
+
+  :where(input, select, textarea):focus-visible:not(
+      [class*="focus-visible:ring"]
+    ):not([class*="focus:ring"]) {
+    border-color: var(--fv-focus-ring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+:root {
+  --vt-duration-exit: 150ms;
+  --vt-duration-enter: 210ms;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+  animation:
+    var(--vt-duration-exit) ease-in both vt-fade reverse,
+    400ms ease-in-out both vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+  animation:
+    var(--vt-duration-enter) ease-out var(--vt-duration-exit) both vt-fade,
+    400ms ease-in-out both vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+  animation:
+    var(--vt-duration-exit) ease-in both vt-fade reverse,
+    400ms ease-in-out both vt-slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+  animation:
+    var(--vt-duration-enter) ease-out var(--vt-duration-exit) both vt-fade,
+    400ms ease-in-out both vt-slide;
+}
+
+@keyframes vt-fade {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
