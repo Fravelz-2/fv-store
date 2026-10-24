@@ -5,7 +5,7 @@
 <h1 align="center">FV Store</h1>
 
 <p align="center">
-  <img src="assets/readme-hero.jpg" alt="Banner negro, papel, amarillo y azul de la vitrina" width="100%">
+  <img src="assets/readme-hero.jpg" alt="Banner negro y blanco de la vitrina" width="100%">
 </p>
 
 <p align="center">Vitrina de tienda. El checkout no cobra. Es una demo de UI.</p>

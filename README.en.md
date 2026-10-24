@@ -5,7 +5,7 @@
 <h1 align="center">FV Store</h1>
 
 <p align="center">
-  <img src="assets/readme-hero.jpg" alt="Black, paper, yellow, and blue banner of the store window" width="100%">
+  <img src="assets/readme-hero.jpg" alt="Black and white banner of the store window" width="100%">
 </p>
 
 <p align="center">A store window. Checkout does not charge. It is a UI demo.</p>
