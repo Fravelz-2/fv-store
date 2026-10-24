@@ -26,7 +26,7 @@ Plantilla de tienda en Next.js, con CI, en [fv-store.vercel.app](https://fv-stor
   </a>
 </p>
 
-## ✨ Características
+## Características
 
 - Catálogo y flujo de checkout en pantalla.
 - CI en `ci.yml`.
@@ -35,12 +35,12 @@ Plantilla de tienda en Next.js, con CI, en [fv-store.vercel.app](https://fv-stor
 > [!NOTE]
 > El checkout termina en la interfaz. No hay un cobro real detrás del botón.
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 - **Next.js y React** — la vitrina.
 - **pnpm** — `pnpm dev` y `pnpm build`.
 
-## 🚀 Inicio rápido
+## Inicio rápido
 
 ```bash
 cp .env.example .env.local
@@ -51,14 +51,14 @@ pnpm dev
 > [!IMPORTANT]
 > No hay `pnpm test` en los scripts. CI existe y no sustituye una suite de pruebas.
 
-## 📖 Uso
+## Uso
 
 Recorre catálogo y carrito en `pnpm dev` o en el sitio publicado.
 
 > [!TIP]
 > Si la enseñas, di que es una demo de UI. El botón de pago no cobra.
 
-## 🤝 Contribuir
+## Contribuir
 
 > [!CAUTION]
 > No la presentes como tienda que vende. Es una plantilla con el checkout a medias.
@@ -68,6 +68,6 @@ Repositorio de [FraVelz](https://github.com/FraVelz).
 > [!WARNING]
 > No subas `.env.local`.
 
-## 📄 Licencia
+## Licencia
 
 Este repositorio no incluye un archivo de licencia.

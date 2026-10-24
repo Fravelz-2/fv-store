@@ -26,7 +26,7 @@ A Next.js store template, with CI, at [fv-store.vercel.app](https://fv-store.ver
   </a>
 </p>
 
-## ✨ Features
+## Features
 
 - Catalog and an on-screen checkout flow.
 - CI in `ci.yml`.
@@ -35,12 +35,12 @@ A Next.js store template, with CI, at [fv-store.vercel.app](https://fv-store.ver
 > [!NOTE]
 > Checkout ends in the interface. There is no real charge behind the button.
 
-## 🛠️ Tech stack
+## Tech stack
 
 - **Next.js and React** — the store window.
 - **pnpm** — `pnpm dev` and `pnpm build`.
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 cp .env.example .env.local
@@ -51,14 +51,14 @@ pnpm dev
 > [!IMPORTANT]
 > There is no `pnpm test` in the scripts. CI exists and does not replace a test suite.
 
-## 📖 Usage
+## Usage
 
 Walk the catalog and cart with `pnpm dev` or on the published site.
 
 > [!TIP]
 > If you show it, say it is a UI demo. The pay button does not charge.
 
-## 🤝 Contributing
+## Contributing
 
 > [!CAUTION]
 > Do not present it as a store that sells. It is a template with checkout only halfway.
@@ -68,6 +68,6 @@ Repository by [FraVelz](https://github.com/FraVelz).
 > [!WARNING]
 > Do not commit `.env.local`.
 
-## 📄 License
+## License
 
 This repository does not include a license file.
