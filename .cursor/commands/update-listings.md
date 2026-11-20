@@ -1,41 +1,27 @@
-# Instrucción: actualizar datos del catálogo (`src/data/` y Firestore)
+# Catálogo de FV Store (`/update-listings`)
 
-## Cuándo usar este documento
+Tienda **Store FV** (`tienda-fv`). El catálogo vive en código, no en Firestore. El checkout es una demo: no cobra.
 
-Cuando el usuario **crea o edita** categorías por defecto, monedas de checkout o datos del catálogo en Firestore y quiere mantener coherencia en todo el marketplace.
+Usar cuando el usuario cree o edite un producto, una categoría o los lugares de envío en Colombia.
 
-## Qué debe adjuntar el usuario
+## Qué leer
 
-1. El comando **`/update-listings`** (o este archivo) **o** indicación explícita de que aplica esta instrucción.
-2. El archivo o flujo tocado, por ejemplo `src/data/categories.ts`, `src/data/fiat-currencies.ts`, `src/data/crypto-currencies.ts`, o cambios en publicaciones/vendedores vía panel o seed de Firestore.
+- `src/types/product.ts` — `Product`, `Category`, `ProductSize`.
+- `src/data/products.ts` — el array `products`. Slug único. `categoryId` tiene que existir en `categories`.
+- `src/data/categories.ts` — `id`, `slug`, `name`, `description`.
+- `src/data/colombia-places.ts` y `src/lib/shipping/colombia.ts` — departamentos, ciudades y el estimado de envío.
+- `src/lib/products/repository.ts` — la tienda lee el catálogo desde aquí (`getProducts`, `getProductBySlug`).
 
-## Qué debe hacer el asistente
+## Qué hacer
 
-1. **Leer** `src/types/marketplace.ts` — respetar tipos `Listing`, `Seller`, `Category`, `CategoryIconName`, precios fiat/crypto.
-2. **Publicaciones y vendedores** viven en **Firestore** (`listings`, `sellers`). No hay arrays mock en `src/data/`; las consultas pasan por `src/lib/marketplace/queries.ts` y la caché en `queries-cached.ts`.
-3. **Categorías por defecto** en `src/data/categories.ts`: `icon` debe ser un `CategoryIconName` válido (`laptop`, `shirt`, `layers`, `wrench`, `gamepad-2`, `palette`); la UI usa `CategoryIcon` / `CategoryLabel` con Lucide.
-4. **Merge de categorías**: `src/lib/marketplace/category-catalog.ts` combina las de Firestore con las por defecto (Firestore gana en conflicto de `id`). Sin Firebase, `getCategories()` devuelve solo las por defecto.
-5. **Categorías nuevas en runtime**: formulario `/vender` (`VenderForm`) o `POST /api/categories` → `createCategoryInFirestore` en `mutations.ts`; invalida caché con `revalidateCategories()`.
-6. **Slugs únicos** en listings y sellers en Firestore; deben coincidir con rutas `/producto/[slug]` y `/vendedor/[slug]`.
-7. **Referencias cruzadas**: `categoryId` en listings debe existir en el catálogo mergeado; `sellerId` debe existir en `sellers`.
-8. **Sitemap**: `src/app/sitemap.ts` obtiene URLs desde Firestore vía `src/lib/marketplace/sitemap-catalog.ts` (no desde arrays estáticos).
-9. **Imágenes**: URLs remotas deben estar permitidas en `next.config.ts` (`images.remotePatterns`).
-10. **Corregir ortografía en español** en títulos y descripciones si detecta errores.
+1. Precio en pesos (`COP`), número entero. Si hay oferta, `salePrice` no puede superar a `price` ni a `compareAtPrice`.
+2. Cada producto lleva `slug` único. La ficha pública es `/producto/[slug]`.
+3. Tallas en `sizes` (`label`, `inStock`, `stock`). Si no hay talla, no inventar un selector.
+4. Imágenes locales pasan por `src/lib/products/attach-local-images.ts`. Una URL remota tiene que estar permitida en `next.config.ts`.
+5. El sitemap (`src/app/sitemap.ts`) arma `/producto/{slug}` desde `getProducts()`. No hace falta una lista aparte.
+6. Corregir ortografía en español de títulos y descripciones.
+7. No convertir esto en un marketplace de vendedores, ni mover el catálogo a Firestore.
 
-## Archivos relacionados
+## Resultado
 
-| Archivo                                   | Rol                                            |
-| ----------------------------------------- | ---------------------------------------------- |
-| `src/data/categories.ts`                  | Categorías por defecto (fallback sin Firebase) |
-| `src/data/fiat-currencies.ts`             | Monedas fiat LATAM en checkout                 |
-| `src/data/crypto-currencies.ts`           | Stablecoins en checkout crypto                 |
-| `src/lib/marketplace/category-catalog.ts` | Merge categorías Firestore + defaults          |
-| `src/lib/marketplace/queries.ts`          | API de lectura del catálogo                    |
-| `src/lib/marketplace/mutations.ts`        | Crear categorías y publicaciones               |
-| `src/app/api/categories/route.ts`         | Alta de categorías (API)                       |
-| `src/types/marketplace.ts`                | Contrato de tipos                              |
-| `src/app/sitemap.ts`                      | URLs públicas desde Firestore                  |
-
-## Resultado esperado
-
-Datos del catálogo **tipados, enlazados y listos para commit**, sin slugs rotos ni referencias huérfanas entre listings, sellers y categorías.
+Catálogo tipado, slugs que abren ficha, categorías que existen y envíos que salen de `colombia-places`. Sin commit salvo que el usuario lo pida.

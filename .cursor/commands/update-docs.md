@@ -1,45 +1,25 @@
-# Actualizar documentación (README y Markdown del repo)
+# Actualizar documentación — FV Store (`/update-docs`)
 
-Usar cuando el usuario invoque **`/update-docs`**, adjunte `.cursor/commands/update-docs.md` o mencione esta
-instrucción, con uno o más archivos Markdown (`@`).
+Vitrina **Store FV** en [fv-store.vercel.app](https://fv-store.vercel.app). El checkout no cobra.
 
-## Modos
+Usar con `/update-docs` o cuando el usuario pase un Markdown para alinearlo con el repo.
 
-- **Por defecto / `@` archivos:** ortografía + sync del par bilingüe (según idioma fuente).
-- **`sync-en` / "sincronizar a inglés":** tomar `README.md` (y docs ES si aplica) como
-  **fuente** y **actualizar o crear** el espejo EN (`README.EN.md` / `README.en.md`). No
-  reescribir el ES salvo typos. En el EN, la cabecera debe incluir:
-  `This document is in English. [Versión en español](./README.md)`.
+## Qué hay
 
-## Objetivo
+- `README.md` y `README.en.md`.
+- No hay árbol `docs/es`. Si el usuario no adjunta otro `.md`, trabajar esos dos.
 
-1. **Revisar ortografía y redacción** del archivo fuente (español) y **aplicar correcciones en el mismo archivo**.
-2. **Alinear el contenido factual** con el estado actual del repo: rutas, scripts, stack, catálogo Firestore, SEO, etc.
+## Qué hacer
 
-## Alcance en Starcrypt
+1. Corregir ortografía y redacción en el idioma del archivo. En el inglés, no reescribir el español salvo un typo.
+2. Contrastar con el código, sin inventar piezas que no existen:
+   - `package.json` — `pnpm`, scripts `dev`, `build`, `lint`, `typecheck`. No hay `pnpm test`.
+   - Rutas reales: `/`, `/catalogo`, `/tienda`, `/producto/[slug]`, `/carrito`, `/checkout`, `/cuenta`, `/iniciar-sesion`, `/registro`, `/admin`, y `/legal/*`.
+   - Catálogo en `src/data/products.ts` y `src/data/categories.ts`.
+   - Envío en `src/data/colombia-places.ts`.
+   - Sitio: `src/lib/site.ts` (`SITE_NAME` es Store FV, URL pública `https://fv-store.vercel.app`).
+   - SEO: `src/app/sitemap.ts`, `src/app/robots.ts`.
+3. Dejar claro que es una demo de UI: el botón de pago no cobra.
+4. No commitear salvo petición explícita.
 
-Este repo mantiene documentación principalmente en **`README.md`** (sin árbol `docs/es` ni i18n por JSON).
-
-Si el usuario adjunta otro `.md` (p. ej. bajo `.cursor/commands/`), corregir ortografía y alinear hechos; **no inventar**
-pares bilingües que no existan.
-
-## Pasos para el agente
-
-1. **Leer** los archivos `@` indicados.
-2. **Corregir** ortografía, tildes, puntuación y redacción breve sin cambiar alcance técnico.
-3. **Contrastar con el código**:
-   - `package.json` — scripts, dependencias, gestor `pnpm`
-   - `src/app/` — rutas reales del marketplace
-   - `src/data/` — categorías por defecto, monedas fiat/crypto (el catálogo de listings y vendedores está en Firestore)
-   - `src/lib/marketplace/queries.ts` — lectura del catálogo y fallback de categorías
-   - `src/lib/site.ts` — `NEXT_PUBLIC_SITE_URL`
-   - Assets SEO: `opengraph-image.png`, `icon.png`, `sitemap.ts`, `robots.ts`
-4. **Actualizar** tablas, listas de rutas y comandos si están desactualizados.
-5. **Resumen final** al usuario: archivos tocados y cambios factuales aplicados.
-
-## Restricciones
-
-- No eliminar secciones enteras salvo petición explícita.
-- No añadir narrativa nueva más allá de alinear hechos del repo.
-- Respuesta al usuario en **español** si no indica otro idioma.
-- **No commitear** salvo petición explícita (`/auto-commit`).
+Respuesta al usuario en español si no pide otro idioma.
