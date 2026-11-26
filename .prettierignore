@@ -11,3 +11,4 @@ build
 pnpm-lock.yaml
 .unlighthouse
 .eslintcache
+.cursor
