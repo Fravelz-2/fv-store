@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
 
 import { ProductCard } from "@/features/catalog/ProductCard";
 import { BuyNowButton } from "@/features/cart/BuyNowButton";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/data/categories";
 import { cn } from "@/lib/cn";
+import { focusRing } from "@/lib/focus-ring";
+import { CHANNEL_STOREFRONTS } from "@/lib/nav";
 import { getPrimaryProduct } from "@/lib/products/repository";
 import {
   getProductPrimaryImage,
@@ -87,6 +90,52 @@ export async function HomePage() {
           ) : null}
         </div>
       </section>
+
+      <nav
+        aria-labelledby="store-channels-title"
+        className="page-container py-10 sm:py-12"
+      >
+        <h2
+          id="store-channels-title"
+          className="text-fv-text text-2xl font-bold tracking-tight"
+        >
+          Tiendas de los canales
+        </h2>
+        <ul className="mt-5 grid gap-3 md:grid-cols-3">
+          {CHANNEL_STOREFRONTS.map(({ slug, name, description }) => (
+            <li key={slug}>
+              <Link
+                href={`/${slug}`}
+                className={cn(
+                  "group border-fv-border bg-fv-bg-elevated hover:border-fv-text-muted hover:bg-fv-surface flex h-full items-center gap-3 rounded-xl border p-3 transition-colors sm:p-4",
+                  focusRing,
+                )}
+              >
+                <Image
+                  src={`/colecciones/${slug}/logo.webp`}
+                  alt=""
+                  width={52}
+                  height={52}
+                  className="bg-fv-surface size-12 shrink-0 rounded-lg object-cover lg:size-13"
+                  sizes="52px"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="text-fv-text block font-semibold">
+                    {name}
+                  </span>
+                  <span className="text-fv-text-muted mt-0.5 block text-sm leading-snug">
+                    {description}
+                  </span>
+                </span>
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="text-fv-text-muted group-hover:text-fv-text size-4 shrink-0"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="border-fv-border bg-fv-bg-elevated border-t">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

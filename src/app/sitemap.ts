@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { CHANNEL_STOREFRONTS } from "@/lib/nav";
 import { getProducts } from "@/lib/products/repository";
 import { getSiteUrl } from "@/lib/site";
 
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/catalogo",
+    ...CHANNEL_STOREFRONTS.map(({ slug }) => `/${slug}`),
     "/legal/terminos",
     "/legal/privacidad",
     "/legal/envios",

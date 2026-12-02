@@ -1,0 +1,614 @@
+.page {
+  --collection-bg: #081329;
+  --collection-nav: #081329;
+  --collection-surface: #10223e;
+  --collection-text: #f5f9ff;
+  --collection-muted: #bacbe0;
+  --collection-accent: #58ecff;
+  --collection-button: #58ecff;
+  --collection-button-text: #06172b;
+  --collection-border: #284560;
+  --collection-gutter: clamp(1rem, 4.2vw, 4.25rem);
+  --fv-focus-ring: var(--collection-accent);
+  min-height: 100svh;
+  color: var(--collection-text);
+  background: var(--collection-bg);
+}
+
+.tech {
+  --collection-bg: #0a121d;
+  --collection-nav: #0a121d;
+  --collection-surface: #101c2b;
+  --collection-text: #edf6ff;
+  --collection-muted: #afc2d4;
+  --collection-accent: #8fd4ff;
+  --collection-button: #a9dafe;
+  --collection-button-text: #0a1726;
+  --collection-border: #2b4259;
+  --collection-mono:
+    "IBM Plex Mono", ui-monospace, "Liberation Mono", monospace;
+}
+
+.ideas {
+  --collection-bg: #f9f2e5;
+  --collection-nav: #f9f2e5;
+  --collection-surface: #fffaf0;
+  --collection-text: #14283a;
+  --collection-muted: #4c5056;
+  --collection-accent: #875718;
+  --collection-button: #192f42;
+  --collection-button-text: #fff9e9;
+  --collection-border: #dac7a7;
+  --collection-serif: Georgia, "Times New Roman", serif;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--collection-border);
+  background: var(--collection-nav);
+}
+
+.mastheadInner,
+.heroInner,
+.lineupInner,
+.footerInner,
+.banner {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--collection-gutter);
+}
+
+.mastheadInner {
+  display: grid;
+  min-height: 4.75rem;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.storeLink,
+.cartLink,
+.channelLink,
+.heroAction {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.storeLink,
+.cartLink {
+  width: max-content;
+  color: var(--collection-text);
+  font-size: 0.87rem;
+  font-weight: 680;
+}
+
+.cartLink {
+  justify-self: end;
+}
+
+.storeLink svg,
+.cartLink svg,
+.heroAction svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.channelNav {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.9rem, 3vw, 2.4rem);
+}
+
+.channelLink {
+  position: relative;
+  color: var(--collection-muted);
+  font-size: 0.82rem;
+  font-weight: 620;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.channelLink:hover,
+.storeLink:hover,
+.cartLink:hover,
+.footer a:hover {
+  color: var(--collection-accent);
+}
+
+.channelLink[aria-current="page"] {
+  color: var(--collection-text);
+  font-weight: 750;
+}
+
+.channelLink[aria-current="page"]::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.2rem;
+  left: 0;
+  height: 2px;
+  background: var(--collection-accent);
+  content: "";
+}
+
+.hero {
+  position: relative;
+  overflow: clip;
+  border-bottom: 1px solid var(--collection-border);
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(2rem, 4.8vw, 5rem);
+  padding-block: clamp(3.2rem, 7vw, 7.4rem);
+}
+
+.heroCopy,
+.heroMedia {
+  min-width: 0;
+}
+
+.identity {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--collection-text);
+  font-size: 0.87rem;
+  font-weight: 750;
+}
+
+.brandLogo {
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: none;
+  border: 1px solid var(--collection-border);
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+
+.heroTitle {
+  max-width: 11.2ch;
+  margin-block: clamp(0.95rem, 2.5vw, 1.6rem) 0;
+  color: var(--collection-text);
+  font-size: clamp(3.25rem, 6vw, 6.8rem);
+  font-weight: 850;
+  letter-spacing: -0.085em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.heroDescription {
+  max-width: 32rem;
+  margin-block: 1.4rem 0;
+  color: var(--collection-muted);
+  font-size: clamp(0.99rem, 1.4vw, 1.14rem);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.heroAction {
+  min-height: 3.1rem;
+  margin-top: 1.7rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: var(--collection-button);
+  color: var(--collection-button-text);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.heroAction:hover {
+  border-color: var(--collection-accent);
+  background: var(--collection-surface);
+  color: var(--collection-accent);
+}
+
+.heroMedia {
+  position: relative;
+  margin: 0;
+}
+
+.merchImage {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--collection-border);
+  background: var(--collection-surface);
+}
+
+.merchImage img {
+  object-fit: cover;
+}
+
+.mediaCaption {
+  display: block;
+  margin-top: 0.65rem;
+  color: var(--collection-muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.lineup {
+  scroll-margin-top: 1.2rem;
+}
+
+.lineupInner {
+  padding-block: clamp(3rem, 6vw, 5.7rem);
+}
+
+.lineupHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.35rem, 3vw, 2.2rem);
+}
+
+.lineupTitle {
+  color: var(--collection-text);
+  font-size: clamp(2.05rem, 4vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lineupIntro {
+  max-width: 32rem;
+  color: var(--collection-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.lineupGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.65vw, 1.45rem);
+  list-style: none;
+}
+
+.lineupCard {
+  min-width: 0;
+  padding: clamp(1.2rem, 2.7vw, 2.1rem);
+  border: 1px solid var(--collection-border);
+  background: var(--collection-surface);
+}
+
+.itemIcon {
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-bottom: 1.2rem;
+  color: var(--collection-accent);
+  stroke-width: 1.65;
+}
+
+.itemTitle {
+  color: var(--collection-text);
+  font-size: clamp(1.2rem, 2.3vw, 1.8rem);
+  font-weight: 760;
+  letter-spacing: -0.038em;
+  line-height: 1.12;
+}
+
+.itemDescription {
+  max-width: 34ch;
+  margin-top: 0.65rem;
+  color: var(--collection-muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.banner {
+  margin-bottom: clamp(2.8rem, 5vw, 5.25rem);
+}
+
+.bannerImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 19rem;
+  overflow: hidden;
+  border: 1px solid var(--collection-border);
+  background: var(--collection-bg);
+  object-fit: contain;
+}
+
+.footer {
+  border-top: 1px solid var(--collection-border);
+  background: var(--collection-nav);
+}
+
+.footerInner {
+  display: flex;
+  min-height: 5.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 2rem;
+  padding-block: 0.9rem;
+  color: var(--collection-muted);
+  font-size: 0.87rem;
+}
+
+.footer a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--collection-text);
+  font-weight: 700;
+}
+
+.games .hero {
+  background:
+    linear-gradient(135deg, #08172c 6%, transparent 55%),
+    repeating-linear-gradient(0deg, #61caff12 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(90deg, #61caff12 0 1px, transparent 1px 38px),
+    #111e48;
+}
+
+.games .heroTitle {
+  max-width: 11.7ch;
+  font-family: var(--font-collection-games, var(--font-inter)), sans-serif;
+  font-size: clamp(3.1rem, 6.65vw, 7.05rem);
+  font-weight: 900;
+  letter-spacing: -0.062em;
+  line-height: 0.91;
+  text-transform: uppercase;
+  word-spacing: 0.04em;
+}
+
+.games .brandLogo,
+.games .heroAction {
+  border-radius: 0.12rem;
+}
+
+.games .heroMedia {
+  border-top: 2px solid var(--collection-accent);
+}
+
+.games .merchImage {
+  border-top: 0;
+}
+
+.games .lineupGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.games .lineupCard {
+  border-left: 3px solid #46d5ec;
+  background: linear-gradient(115deg, #13294a, #0f1e39 76%);
+}
+
+.games .mediaCaption {
+  text-align: end;
+}
+
+.tech .hero {
+  background:
+    radial-gradient(ellipse at 78% 50%, #132943 0, transparent 67%),
+    radial-gradient(#628eaf35 1px, transparent 1px), #0a1521;
+  background-size:
+    auto,
+    20px 20px,
+    auto;
+}
+
+.tech .identity,
+.tech .heroAction,
+.tech .lineupTitle,
+.tech .itemTitle {
+  font-family: var(--collection-mono);
+}
+
+.tech .identity {
+  color: var(--collection-accent);
+}
+
+.tech .heroTitle {
+  max-width: 10ch;
+  font-family: var(--collection-mono);
+  font-size: clamp(2.8rem, 5.25vw, 5.9rem);
+  font-weight: 750;
+  letter-spacing: -0.088em;
+  line-height: 1;
+}
+
+.tech .heroMedia::before {
+  display: block;
+  height: 1.65rem;
+  border: 1px solid var(--collection-border);
+  border-bottom: 0;
+  border-radius: 0.55rem 0.55rem 0 0;
+  background:
+    radial-gradient(circle at 0.74rem 50%, #85b1cd 0 2px, transparent 2.7px),
+    radial-gradient(circle at 1.38rem 50%, #557797 0 2px, transparent 2.7px),
+    radial-gradient(circle at 2.02rem 50%, #384f67 0 2px, transparent 2.7px),
+    #142133;
+  content: "";
+}
+
+.tech .lineupGrid {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--collection-border);
+  border-radius: 0.55rem;
+}
+
+.tech .lineupCard {
+  border: 0;
+}
+
+.tech .lineupCard + .lineupCard {
+  border-left: 1px solid var(--collection-border);
+}
+
+.tech .bannerImage {
+  max-height: 16rem;
+  border-radius: 0.6rem;
+  background: #14171b;
+  object-position: right;
+}
+
+.ideas .hero {
+  background: linear-gradient(180deg, #f9f2e5 0%, #f2e4c9 100%);
+}
+
+.ideas .heroInner {
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.13fr);
+  gap: clamp(2rem, 5.4vw, 5.4rem);
+}
+
+.ideas .brandLogo {
+  border-color: #be9355;
+  border-radius: 50%;
+}
+
+.ideas .heroTitle {
+  max-width: 12ch;
+  font-family: var(--collection-serif);
+  font-size: clamp(3.45rem, 6.45vw, 7.3rem);
+  font-weight: 550;
+  letter-spacing: -0.066em;
+  line-height: 0.92;
+  word-spacing: 0.03em;
+}
+
+.ideas .heroAction {
+  padding-inline: 1.35rem;
+  border-radius: 2rem;
+}
+
+.ideas .merchImage {
+  aspect-ratio: 1.28;
+  border-color: #b89564;
+  border-radius: 13% 13% 0.25rem 0.25rem / 16% 16% 0.25rem 0.25rem;
+}
+
+.ideas .lineupTitle,
+.ideas .itemTitle {
+  font-family: var(--collection-serif);
+  font-weight: 550;
+}
+
+.ideas .lineupCard {
+  border-top: 3px solid #b98a50;
+  background: #fffbf2;
+}
+
+.ideas .lineupCard:nth-child(2) {
+  background: #f4e7d0;
+}
+
+.ideas .lineupCard:nth-child(3) {
+  background: #fbefdf;
+}
+
+.ideas .bannerImage {
+  border-color: #263b4a;
+  background: #081924;
+}
+
+@media (max-width: 60rem) {
+  .heroInner,
+  .ideas .heroInner {
+    gap: clamp(1.4rem, 3.5vw, 3rem);
+    padding-block: 3.4rem;
+  }
+
+  .mastheadInner {
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .mastheadInner {
+    min-height: 0;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding-top: 0.25rem;
+  }
+
+  .storeLink,
+  .cartLink {
+    min-height: 3rem;
+  }
+
+  .channelNav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 0.35rem;
+    border-top: 1px solid var(--collection-border);
+  }
+
+  .channelLink {
+    flex: 1;
+    min-height: 2.8rem;
+    padding-inline: 0.15rem;
+    font-size: 0.76rem;
+  }
+
+  .channelLink[aria-current="page"]::after {
+    right: 0.35rem;
+    bottom: 0;
+    left: 0.35rem;
+  }
+
+  .heroInner,
+  .ideas .heroInner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 2.5rem 1.7rem;
+  }
+
+  .heroTitle {
+    text-wrap: wrap;
+  }
+
+  .heroDescription {
+    margin-top: 1.02rem;
+  }
+
+  .heroAction {
+    margin-top: 1.25rem;
+  }
+
+  .merchImage,
+  .ideas .merchImage {
+    aspect-ratio: 1.27;
+  }
+
+  .lineupHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .lineupGrid,
+  .games .lineupGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tech .lineupCard + .lineupCard {
+    border-top: 1px solid var(--collection-border);
+    border-left: 0;
+  }
+
+  .banner {
+    margin-bottom: 2.65rem;
+  }
+}
