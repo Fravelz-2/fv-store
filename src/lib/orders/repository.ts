@@ -177,8 +177,7 @@ export type OrderStats = {
   currency: string;
 };
 
-export async function getOrderStats(): Promise<OrderStats> {
-  const orders = await listAllStoreOrders();
+export function getOrderStats(orders: readonly StoreOrder[]): OrderStats {
   const completedStatuses: StoreOrderStatus[] = [
     "processing",
     "shipped",

@@ -15,14 +15,11 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [orders, stats] = await Promise.all([
-    listAllStoreOrders(),
-    getOrderStats(),
-  ]);
+  const orders = await listAllStoreOrders();
 
   return NextResponse.json({
     orders: toAccountOrders(orders),
-    stats,
+    stats: getOrderStats(orders),
   });
 }
 
