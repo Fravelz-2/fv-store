@@ -30,7 +30,7 @@ A Next.js store template, with CI, at [fv-store.vercel.app](https://fv-store.ver
 
 - Catalog and an on-screen checkout flow.
 - CI in `ci.yml`.
-- It does not charge. It has no test script and no license.
+- Demo checkout with no charges. The project has no license.
 
 > [!NOTE]
 > Checkout ends in the interface. There is no real charge behind the button.
@@ -49,7 +49,7 @@ pnpm dev
 ```
 
 > [!IMPORTANT]
-> There is no `pnpm test` in the scripts. CI exists and does not replace a test suite.
+> Run `pnpm test` to check admin access and order totals using a Firestore mock.
 
 ## Usage
 

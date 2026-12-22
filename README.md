@@ -30,7 +30,7 @@ Plantilla de tienda en Next.js, con CI, en [fv-store.vercel.app](https://fv-stor
 
 - Catálogo y flujo de checkout en pantalla.
 - CI en `ci.yml`.
-- No cobra. No tiene script de pruebas ni licencia.
+- Checkout de demostración sin cobro. El proyecto no tiene licencia.
 
 > [!NOTE]
 > El checkout termina en la interfaz. No hay un cobro real detrás del botón.
@@ -49,7 +49,7 @@ pnpm dev
 ```
 
 > [!IMPORTANT]
-> No hay `pnpm test` en los scripts. CI existe y no sustituye una suite de pruebas.
+> Ejecuta `pnpm test` para comprobar la autorización y los totales de pedidos con Firestore simulado.
 
 ## Uso
 
