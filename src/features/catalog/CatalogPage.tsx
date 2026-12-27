@@ -44,8 +44,6 @@ export async function CatalogPage({ searchParams }: CatalogPageProps) {
     filtered = filtered.filter((p) => p.featured);
   }
 
-  const category = categories.find((c) => c.id === primaryProduct.categoryId);
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="text-fv-text text-3xl font-bold">Catálogo</h1>
@@ -64,7 +62,7 @@ export async function CatalogPage({ searchParams }: CatalogPageProps) {
             <ProductCard
               key={product.id}
               product={product}
-              category={category}
+              category={categories.find((c) => c.id === product.categoryId)}
             />
           ))}
         </div>

@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes = [
     "",
-    "/catalogo",
     ...CHANNEL_STOREFRONTS.map(({ slug }) => `/${slug}`),
     "/legal/terminos",
     "/legal/privacidad",
