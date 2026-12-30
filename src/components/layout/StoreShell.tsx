@@ -1,6 +1,7 @@
 import { StoreFooter } from "@/components/layout/StoreFooter";
 import { StoreHeader } from "@/components/layout/StoreHeader";
 import { SkipToMain } from "@/components/layout/SkipToMain";
+import { AppPromoModal } from "@/features/app-promo/AppPromoModal";
 
 export function StoreShell({
   children,
@@ -19,6 +20,7 @@ export function StoreShell({
         {children}
       </main>
       <StoreFooter />
+      <AppPromoModal />
     </div>
   );
 }
