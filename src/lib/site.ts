@@ -18,7 +18,7 @@ export function getSiteUrl(): string {
     return "http://localhost:3000";
   }
 
-  return "https://fv-store.vercel.app";
+  return "https://fv-store-phi.vercel.app";
 }
 
 export const SITE_NAME = "Store FV";

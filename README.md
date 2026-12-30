@@ -10,7 +10,7 @@
 
 <p align="center">Vitrina de tienda. El checkout no cobra. Es una demo de UI.</p>
 
-Plantilla de tienda en Next.js, con CI, en [fv-store.vercel.app](https://fv-store.vercel.app). Se puede recorrer la UI. El pago no se ejecuta.
+Plantilla de tienda en Next.js, con CI, en [fv-store-phi.vercel.app](https://fv-store-phi.vercel.app). Se puede recorrer la UI. El pago no se ejecuta.
 
 <p align="center">
   <a href="https://github.com/FraVelz/fv-store/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/fv-store/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>

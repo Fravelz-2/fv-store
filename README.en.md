@@ -10,7 +10,7 @@
 
 <p align="center">A store window. Checkout does not charge. It is a UI demo.</p>
 
-A Next.js store template, with CI, at [fv-store.vercel.app](https://fv-store.vercel.app). You can walk the UI. Payment does not run.
+A Next.js store template, with CI, at [fv-store-phi.vercel.app](https://fv-store-phi.vercel.app). You can walk the UI. Payment does not run.
 
 <p align="center">
   <a href="https://github.com/FraVelz/fv-store/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/fv-store/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>

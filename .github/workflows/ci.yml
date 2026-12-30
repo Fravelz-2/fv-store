@@ -100,7 +100,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      NEXT_PUBLIC_SITE_URL: https://fv-store.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://fv-store-phi.vercel.app
 
     steps:
       - name: Checkout

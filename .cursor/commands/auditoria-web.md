@@ -13,7 +13,7 @@ pnpm typecheck
 
 ## Ejes
 
-1. **SEO** — `metadata` y `metadataBase` en `src/app/layout.tsx`, `src/lib/site.ts` (`https://fv-store.vercel.app`), `src/app/sitemap.ts`, `src/app/robots.ts`, JSON-LD en `src/lib/seo/json-ld.ts` y `ProductJsonLd`. Cada producto del catálogo debe poder salir en el sitemap como `/producto/{slug}`.
+1. **SEO** — `metadata` y `metadataBase` en `src/app/layout.tsx`, `src/lib/site.ts` (`https://fv-store-phi.vercel.app`), `src/app/sitemap.ts`, `src/app/robots.ts`, JSON-LD en `src/lib/seo/json-ld.ts` y `ProductJsonLd`. Cada producto del catálogo debe poder salir en el sitemap como `/producto/{slug}`.
 2. **Accesibilidad** — teclado y foco en cabecera, catálogo, ficha, carrito y checkout. Precio legible (`AccessiblePrice`). Labels en envío, login y registro. Imágenes de producto con texto alternativo (`imageAlts`).
 3. **UI** — recorrido inicio → catálogo → ficha → carrito → checkout. Tallas agotadas no se pueden comprar. Estados vacío del carrito y del catálogo. Móvil y escritorio. El aviso de que no se cobra tiene que verse antes de confirmar.
 4. **Seguridad** — nada de `.env` en git. Sesión de cuenta (`src/lib/firebase/`) y de admin (`src/lib/admin/`) sin saltarse la comprobación. Rutas `/api/checkout/*`, `/api/orders` y `/api/admin/*` no deben aceptar un pedido ajeno ni una clave en el cliente. `NEXT_PUBLIC_` solo para lo que puede ser público.

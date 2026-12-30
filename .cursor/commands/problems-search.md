@@ -12,7 +12,7 @@ pnpm typecheck
 pnpm build
 ```
 
-`pnpm format:check` si el formato puede estar sucio. No hay script `test`. El build usa `NEXT_PUBLIC_SITE_URL` si existe; si no, el fallback de `src/lib/site.ts` es `https://fv-store.vercel.app`.
+`pnpm format:check` si el formato puede estar sucio. No hay script `test`. El build usa `NEXT_PUBLIC_SITE_URL` si existe; si no, el fallback de `src/lib/site.ts` es `https://fv-store-phi.vercel.app`.
 
 ## Qué revisar
 
