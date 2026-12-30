@@ -7,39 +7,27 @@ import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   APP_APK_URL,
-  APP_PROMO_STORAGE_KEY,
   shouldShowAppPromo,
 } from "@/features/app-promo/app-promo";
 import { StoreLogoMark } from "@/lib/brand/store-logo-mark";
 
 const OPEN_DELAY_MS = 1500;
 
-function readClosedAt(): string | null {
-  try {
-    return localStorage.getItem(APP_PROMO_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function saveClosedAt() {
-  try {
-    localStorage.setItem(APP_PROMO_STORAGE_KEY, String(Date.now()));
-  } catch {
-    // Sin almacenamiento, el modal vuelve a salir en la próxima visita.
-  }
-}
+/** Se reinicia al recargar: sale en cada entrada, no en cada cambio de página. */
+let shownThisVisit = false;
 
 export function AppPromoModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!shouldShowAppPromo(pathname, readClosedAt(), Date.now())) return;
+    if (shownThisVisit || !shouldShowAppPromo(pathname)) return;
 
     const timer = window.setTimeout(() => {
       const dialog = dialogRef.current;
-      if (dialog && !dialog.open) dialog.showModal();
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      shownThisVisit = true;
     }, OPEN_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [pathname]);
@@ -51,7 +39,6 @@ export function AppPromoModal() {
       ref={dialogRef}
       aria-labelledby="app-promo-title"
       aria-describedby="app-promo-description"
-      onClose={saveClosedAt}
       className="border-fv-border bg-fv-bg-elevated text-fv-text m-auto w-[calc(100%-2rem)] max-w-sm overflow-hidden rounded-xl border p-0 shadow-xl backdrop:bg-black/60"
     >
       <div className="fv-tricolor-stripe h-1" aria-hidden />
